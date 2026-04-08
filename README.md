@@ -146,10 +146,6 @@ server {
 }
 ```
 
-## License
-
-[Your License Here]
-
 ## Contact
 
 For questions or issues.
