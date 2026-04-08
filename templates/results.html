@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Results{% endblock %}
+
+{% block header_title %}Assessment Complete{% endblock %}
+{% block header_subtitle %}Thank you for completing the SHIELD Risk Assessment{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="/cancer-risk-assessment/static/css/results.css">
+{% endblock %}
+
+{% block content %}
+<div class="alert alert-success">
+    <strong>✅ Assessment Completed Successfully!</strong> 
+    Your responses have been recorded and will be reviewed by healthcare professionals.
+</div>
+
+<div class="results-summary">
+    <h2>{{ flow_info.name }}</h2>
+    <p>{{ flow_info.description }}</p>
+    <div class="meta-info">
+        <span>Language: {{ flow_info.language | upper }}</span>
+        <span>Version: {{ flow_info.version }}</span>
+    </div>
+</div>
+
+<div class="results-content">
+    <h3>Your Responses</h3>
+    
+    {% for question_id, response in responses.items() %}
+    <div class="response-item">
+        <div class="response-question">{{ response.question }}</div>
+        <div class="response-answer">
+            <strong>Answer:</strong> {{ response.text }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="results-actions">
+    <h3>Next Steps</h3>
+    <p>Your assessment results have been saved. A healthcare professional will review your information and may contact you for:</p>
+    <ul>
+        <li>Discussion of your risk factors</li>
+        <li>Recommended screening options</li>
+        <li>Genetic counseling (if applicable)</li>
+        <li>Follow-up appointments</li>
+    </ul>
+</div>
+
+<div class="export-section">
+    <h3>Export Your Data</h3>
+    <p>You can download your responses for your records:</p>
+    
+    <div class="export-buttons">
+        <button class="btn btn-primary" onclick="downloadJSON()">Download Full Response</button>
+        <button class="btn btn-secondary" onclick="downloadSimpleJSON()">Download Values Only</button>
+        <button class="btn btn-secondary" onclick="window.print()">Print Results</button>
+    </div>
+    
+    <details style="margin-top: 20px;">
+        <summary style="cursor: pointer; color: #0066cc; font-weight: 500;">View JSON Data</summary>
+        <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto; margin-top: 10px;">{{ responses_json }}</pre>
+    </details>
+</div>
+
+<div class="action-buttons">
+    <a href="/cancer-risk-assessment/" class="btn btn-secondary">Return Home</a>
+</div>
+
+<script>
+const fullResponseData = {{ responses_json | safe }};
+const valuesOnlyData = {{ responses_json_values | safe }};
+
+function downloadJSON() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fullResponseData, null, 2));
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "shield_assessment_full.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+}
+
+function downloadSimpleJSON() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(valuesOnlyData, null, 2));
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "shield_assessment_values.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+}
+</script>
+{% endblock %}

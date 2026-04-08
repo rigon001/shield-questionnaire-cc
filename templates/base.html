@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SHIELD Questionnaire{% endblock %}</title>
+    <link rel="stylesheet" href="/cancer-risk-assessment/static/css/base.css">
+    {% block extra_styles %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{% block header_title %}SHIELD Pancreatic Cancer Risk Assessment{% endblock %}</h1>
+            <p>{% block header_subtitle %}Comprehensive Screening Evaluation{% endblock %}</p>
+        </div>
+        
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        
+        <div class="footer">
+            {% block footer %}
+            SHIELD Questionnaire System - Powered by AI
+            {% endblock %}
+        </div>
+    </div>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

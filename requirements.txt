@@ -1,0 +1,25 @@
+# FastAPI and ASGI Server
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+gunicorn>=21.2.0
+
+# Data Validation
+pydantic>=2.0.0
+
+# Templating
+jinja2>=3.1.2
+
+# YAML Parser
+pyyaml>=6.0
+
+# HTTP Requests for LLM API
+requests>=2.31.0
+
+# File Locking for Session Storage
+filelock>=3.12.0
+
+# Static Files
+aiofiles>=23.1.0
+
+# CORS Support (included in FastAPI)
+python-multipart>=0.0.6

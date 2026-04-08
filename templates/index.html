@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}SHIELD Risk Assessment{% endblock %}
+
+{% block header_title %}Welcome to SHIELD{% endblock %}
+{% block header_subtitle %}Pancreatic Cancer Risk Assessment{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="/cancer-risk-assessment/static/css/index.css">
+{% endblock %}
+
+{% block content %}
+<div class="alert alert-info">
+    <strong>📋 About This Assessment:</strong> This questionnaire helps identify individuals who may benefit from 
+    pancreatic cancer screening based on family history, genetic factors, and other risk indicators. 
+    Your responses are confidential and will be reviewed by healthcare professionals.
+</div>
+
+<div class="alert alert-success">
+    <strong>💬 AI-Powered Assistance:</strong> Our AI assistant can help you understand each question. 
+    Click the "Need Help?" button on any question to ask for clarification.
+</div>
+
+<h2 style="margin-bottom: 20px; color: #333;">Available Questionnaires</h2>
+
+{% if flows %}
+<div class="flow-grid">
+    {% for flow in flows %}
+    {% if flow.language_required and flow.language %}
+        {% set start_url = '/cancer-risk-assessment/start/' ~ flow.language ~ '/' ~ flow.id %}
+    {% else %}
+        {% set start_url = '/cancer-risk-assessment/start/' ~ flow.id %}
+    {% endif %}
+    <div class="flow-card" onclick="window.location.href='{{ start_url }}'">
+        <h3>{{ flow.name }}</h3>
+        <p>{{ flow.description }}</p>
+        <div style="margin: 10px 0;">
+            {% if flow.language %}
+                <span class="status-badge">{{ flow.language | upper }}</span>
+            {% endif %}
+            <span class="status-badge status-available">Available</span>
+        </div>
+        <a href="{{ start_url }}" class="btn btn-primary">Start Assessment</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning">
+    <strong>No questionnaires available.</strong> Please contact your administrator.
+</div>
+{% endif %}
+
+<div style="margin-top: 40px; padding: 25px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid #0066cc;">
+    <h3 style="color: #333; margin-bottom: 15px;">Key Features</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+        <div>
+            <strong>❓ Help Chat</strong>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">Ask questions about any medical terms or concepts</p>
+        </div>
+        <div>
+            <strong>🔄 Navigate Back</strong>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">Review and change previous answers anytime</p>
+        </div>
+        <div>
+            <strong>📊 Progress Tracking</strong>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">See your completion status in real-time</p>
+        </div>
+        <div>
+            <strong>🔒 Secure & Private</strong>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">All responses are encrypted and confidential</p>
+        </div>
+        <div>
+            <strong>📄 Detailed Results</strong>
+            <p style="color: #666; margin: 5px 0 0 0; font-size: 14px;">Comprehensive summary for healthcare review</p>
+        </div>
+    </div>
+</div>
+
+<div style="margin-top: 30px; padding: 20px; background: #fff3cd; border-radius: 10px; border: 1px solid #ffc107;">
+    <h4 style="color: #856404; margin: 0 0 10px 0;">Important Information</h4>
+    <p style="color: #856404; margin: 0; font-size: 14px; line-height: 1.6;">
+        This assessment takes approximately 10-15 minutes to complete. You can take breaks and return later. 
+        For the most accurate assessment, please have information about your family medical history available.
+    </p>
+</div>
+{% endblock %}

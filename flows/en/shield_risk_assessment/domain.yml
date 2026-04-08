@@ -1,0 +1,828 @@
+name: SHIELD Pancreatic Cancer Risk Assessment
+description: Comprehensive risk assessment for pancreatic cancer screening eligibility
+version: "1.0"
+language: en
+id: shield_risk_assessment
+
+states:
+  welcome:
+    type: info
+    message: "Welcome to the SHIELD Pancreatic Cancer Risk Assessment. This questionnaire will help us understand your risk factors for pancreatic cancer. Please answer all questions honestly and to the best of your knowledge. Your responses are confidential."
+    next: age
+
+  age:
+    type: number
+    question: "How old are you (in years)?"
+    question_id: "age"
+    help: "Please enter your current age in years."
+    min: 18
+    max: 120
+    next: family_history_fdrs
+
+  family_history_fdrs:
+    type: question
+    question: "Has anyone in your immediate family been diagnosed with pancreatic cancer (PDAC)?"
+    question_id: "family_history_fdrs"
+    help: "Immediate family includes your mother, father, brothers, sisters, or children."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: family_history_fdrs_relations
+      - value: "no"
+        text: "No"
+        next: family_history_sdrs
+      - value: "not_sure"
+        text: "Not sure"
+        next: family_history_sdrs
+
+  family_history_fdrs_relations:
+    type: multiselect
+    question: "Which immediate family members have had pancreatic cancer (PDAC)? Tick all that apply."
+    question_id: "family_history_fdrs_relations"
+    help: "Select all family members who have been diagnosed with pancreatic cancer."
+    options:
+      - value: "mother"
+        text: "Mother"
+      - value: "father"
+        text: "Father"
+      - value: "brother"
+        text: "Brother(s)"
+      - value: "sister"
+        text: "Sister(s)"
+      - value: "child"
+        text: "Child(ren)"
+    next: family_history_fdrs_count
+
+  family_history_fdrs_count:
+    type: question
+    question: "How many of these immediate family members have had pancreatic cancer (PDAC)?"
+    question_id: "family_history_fdrs_count"
+    options:
+      - value: 0
+        text: "0"
+        next: family_history_sdrs
+      - value: 1
+        text: "1"
+        next: family_history_sdrs
+      - value: 2
+        text: "2"
+        next: family_history_sdrs
+      - value: 3
+        text: "3 or more"
+        next: family_history_sdrs
+      - value: "not_sure"
+        text: "Not sure"
+        next: family_history_sdrs
+
+  family_history_sdrs:
+    type: question
+    question: "Has anyone in your second-degree relatives been diagnosed with pancreatic cancer?"
+    question_id: "family_history_sdrs"
+    help: "Second-degree relatives include grandparents, aunts, uncles, nieces, nephews, or half-siblings."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: family_history_sdrs_side
+      - value: "no"
+        text: "No"
+        next: family_history_other_pdac
+      - value: "not_sure"
+        text: "Not sure"
+        next: family_history_other_pdac
+
+  family_history_sdrs_side:
+    type: question
+    question: "Were the relatives with pancreatic cancer on your mother's side, father's side, or both?"
+    question_id: "family_history_sdrs_side"
+    options:
+      - value: "maternal"
+        text: "Mother's side (maternal)"
+        next: family_history_sdrs_relations
+      - value: "paternal"
+        text: "Father's side (paternal)"
+        next: family_history_sdrs_relations
+      - value: "both"
+        text: "Both sides"
+        next: family_history_sdrs_relations
+      - value: "not_sure"
+        text: "Not sure / Unknown"
+        next: family_history_sdrs_relations
+
+  family_history_sdrs_relations:
+    type: multiselect
+    question: "Which second-degree relatives have had pancreatic cancer (PDAC)? Tick all that apply."
+    question_id: "family_history_sdrs_relations"
+    help: "Select all second-degree relatives who have been diagnosed with pancreatic cancer."
+    options:
+      - value: "grandparent"
+        text: "Grandparent(s)"
+      - value: "aunt"
+        text: "Aunt(s)"
+      - value: "uncle"
+        text: "Uncle(s)"
+      - value: "niece"
+        text: "Niece(s)"
+      - value: "nephew"
+        text: "Nephew(s)"
+      - value: "half_sibling"
+        text: "Half-sibling(s)"
+    next: family_history_sdrs_count
+
+  family_history_sdrs_count:
+    type: question
+    question: "How many of these second-degree relatives have had pancreatic cancer (PDAC)?"
+    question_id: "family_history_sdrs_count"
+    options:
+      - value: 0
+        text: "0"
+        next: family_history_other_pdac
+      - value: 1
+        text: "1"
+        next: family_history_other_pdac
+      - value: 2
+        text: "2"
+        next: family_history_other_pdac
+      - value: 3
+        text: "3 or more"
+        next: family_history_other_pdac
+      - value: "not_sure"
+        text: "Not sure"
+        next: family_history_other_pdac
+
+  family_history_other_pdac:
+    type: question
+    question: "Besides your immediate family and second-degree relatives, has anyone else in your blood family been diagnosed with pancreatic cancer (PDAC)?"
+    question_id: "family_history_other_pdac"
+    help: "This includes cousins, great-aunts/uncles, or other blood relatives."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: family_history_other_pdac_relations
+      - value: "no"
+        text: "No"
+        next: age_youngest_relative
+      - value: "not_sure"
+        text: "Not sure"
+        next: age_youngest_relative
+
+  family_history_other_pdac_relations:
+    type: multiselect
+    question: "Which other relatives have had pancreatic cancer (PDAC)? Tick all that apply."
+    question_id: "family_history_other_pdac_relations"
+    help: "Select all other blood relatives who have been diagnosed with pancreatic cancer."
+    options:
+      - value: "cousin"
+        text: "Cousin(s)"
+      - value: "great_aunt"
+        text: "Great-aunt(s)"
+      - value: "great_uncle"
+        text: "Great-uncle(s)"
+      - value: "great_grandparent"
+        text: "Great-grandparent(s)"
+      - value: "other"
+        text: "Other blood relative(s)"
+    next: family_history_other_pdac_count
+
+  family_history_other_pdac_count:
+    type: question
+    question: "How many of these other relatives have had pancreatic cancer (PDAC)?"
+    question_id: "family_history_other_pdac_count"
+    options:
+      - value: 0
+        text: "0"
+        next: age_youngest_relative
+      - value: 1
+        text: "1"
+        next: age_youngest_relative
+      - value: 2
+        text: "2"
+        next: age_youngest_relative
+      - value: 3
+        text: "3 or more"
+        next: age_youngest_relative
+      - value: "not_sure"
+        text: "Not sure"
+        next: age_youngest_relative
+
+  age_youngest_relative:
+    type: number
+    question: "How old was the youngest family member when they were diagnosed with pancreatic cancer (PDAC)?"
+    question_id: "age_youngest_relative"
+    help: "Enter their age in years at the time of diagnosis. Enter 0 if not applicable."
+    min: 0
+    max: 120
+    conditional_next:
+      - condition: "age_youngest_relative > 0"
+        next: youngest_relative
+    next: family_history_other_cancers
+
+  youngest_relative:
+    type: multiselect
+    question: "Which relatives were diagnosed with pancreatic cancer? (Tick all that apply)"
+    question_id: "youngest_relative"
+    help: "Select all first-degree relatives who have been diagnosed with pancreatic cancer."
+    options:
+      - value: "mother"
+        text: "Mother"
+      - value: "father"
+        text: "Father"
+      - value: "brother"
+        text: "Brother(s)"
+      - value: "sister"
+        text: "Sister(s)"
+      - value: "child"
+        text: "Child(ren)"
+    next: youngest_relative_cancer_type
+
+  youngest_relative_cancer_type:
+    type: multiselect
+    question: "What type of cancer was it (if you know)? (Tick all that apply)"
+    question_id: "youngest_relative_cancer_type"
+    help: "Select all other cancer types that have occurred in your family members."
+    options:
+      - value: "breast"
+        text: "Breast cancer"
+      - value: "ovarian"
+        text: "Ovarian cancer"
+      - value: "melanoma"
+        text: "Melanoma / multiple atypical moles"
+      - value: "colorectal"
+        text: "Colorectal (colon) cancer"
+      - value: "prostate"
+        text: "Prostate cancer"
+    next: family_history_other_cancers
+
+  family_history_other_cancers:
+    type: question
+    question: "Have any of your blood relatives (family members related by birth) been diagnosed with cancer other than pancreatic cancer?"
+    question_id: "family_history_other_cancers"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: family_history_other_cancers_relatives
+      - value: "no"
+        text: "No"
+        next: side_of_family
+      - value: "not_sure"
+        text: "Not sure"
+        next: side_of_family
+
+  family_history_other_cancers_relatives:
+    type: multiselect
+    question: "Which relatives were diagnosed with other cancers (not pancreatic)? (Tick all that apply)"
+    question_id: "family_history_other_cancers_relatives"
+    help: "Select all relatives who have been diagnosed with cancer other than pancreatic cancer."
+    options:
+      - value: "mother"
+        text: "Mother"
+      - value: "father"
+        text: "Father"
+      - value: "brother"
+        text: "Brother(s)"
+      - value: "sister"
+        text: "Sister(s)"
+      - value: "child"
+        text: "Child(ren)"
+      - value: "grandparent"
+        text: "Grandparent(s)"
+      - value: "aunt"
+        text: "Aunt(s)"
+      - value: "uncle"
+        text: "Uncle(s)"
+      - value: "niece"
+        text: "Niece(s)"
+      - value: "nephew"
+        text: "Nephew(s)"
+      - value: "half_sibling"
+        text: "Half-sibling(s)"
+      - value: "cousin"
+        text: "Cousin(s)"
+      - value: "great_aunt"
+        text: "Great-aunt(s)"
+      - value: "great_uncle"
+        text: "Great-uncle(s)"
+      - value: "great_grandparent"
+        text: "Great-grandparent(s)"
+      - value: "other"
+        text: "Other blood relative(s)"
+    conditional_next:
+      - condition: "'other' in family_history_other_cancers_relatives"
+        next: family_history_other_cancers_relatives_specify
+    next: side_of_family
+
+  family_history_other_cancers_relatives_specify:
+    type: question
+    question: "Please specify which other relative(s) were diagnosed with cancer:"
+    question_id: "family_history_other_cancers_relatives_specify"
+    help: "Enter the relationship (e.g., step-parent, adoptive sibling, etc.)"
+    next: side_of_family
+
+  side_of_family:
+    type: question
+    question: "Which side of your family is affected (has the pancreatic cancer history)?"
+    question_id: "side_of_family"
+    options:
+      - value: "maternal"
+        text: "Mother's side (maternal)"
+        next: genetic_mutations
+      - value: "paternal"
+        text: "Father's side (paternal)"
+        next: genetic_mutations
+      - value: "both"
+        text: "Both sides"
+        next: genetic_mutations
+      - value: "not_sure"
+        text: "Not sure / Unknown"
+        next: genetic_mutations
+
+  genetic_mutations:
+    type: question
+    question: "Do you know if any of your relatives have had genetic testing that found a mutation linked to cancer risk?"
+    question_id: "genetic_mutations"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: genetic_mutations_gene
+      - value: "no"
+        text: "No"
+        next: pancreatitis
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: pancreatitis
+
+  genetic_mutations_gene:
+    type: question
+    question: "Which gene/mutation was reported (if known)?"
+    question_id: "genetic_mutations_gene"
+    help: "Examples: BRCA1, BRCA2, PALB2, ATM, CDKN2A, STK11, MLH1/MSH2/MSH6/PMS2/EPCAM, PRSS1"
+    options:
+      - value: "brca1"
+        text: "BRCA1"
+        next: pancreatitis
+      - value: "brca2"
+        text: "BRCA2"
+        next: pancreatitis
+      - value: "palb2"
+        text: "PALB2"
+        next: pancreatitis
+      - value: "atm"
+        text: "ATM"
+        next: pancreatitis
+      - value: "cdkn2a"
+        text: "CDKN2A"
+        next: pancreatitis
+      - value: "stk11"
+        text: "STK11"
+        next: pancreatitis
+      - value: "lynch"
+        text: "Lynch syndrome genes (MLH1/MSH2/MSH6/PMS2/EPCAM)"
+        next: pancreatitis
+      - value: "prss1"
+        text: "PRSS1"
+        next: pancreatitis
+      - value: "other"
+        text: "Other"
+        next: pancreatitis
+      - value: "unknown"
+        text: "Unknown"
+        next: pancreatitis
+
+  pancreatitis:
+    type: question
+    question: "Have you ever been diagnosed with pancreatitis?"
+    question_id: "pancreatitis"
+    help: "Pancreatitis is inflammation of the pancreas."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: pancreatitis_type
+      - value: "no"
+        text: "No"
+        next: diabetes
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: diabetes
+
+  pancreatitis_type:
+    type: question
+    question: "What type of pancreatitis were you told you had?"
+    question_id: "pancreatitis_type"
+    options:
+      - value: "hereditary"
+        text: "Hereditary"
+        next: pancreatitis_episodes
+      - value: "chronic"
+        text: "Chronic"
+        next: pancreatitis_episodes
+      - value: "acute"
+        text: "Acute"
+        next: pancreatitis_episodes
+      - value: "unknown"
+        text: "Unknown / Not sure"
+        next: pancreatitis_episodes
+
+  pancreatitis_episodes:
+    type: question
+    question: "Have you had more than one episode of pancreatitis?"
+    question_id: "pancreatitis_episodes"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: diabetes
+      - value: "no"
+        text: "No"
+        next: diabetes
+      - value: "not_sure"
+        text: "Not sure"
+        next: diabetes
+
+  diabetes:
+    type: question
+    question: "Do you have diabetes?"
+    question_id: "diabetes"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: diabetes_type
+      - value: "no"
+        text: "No"
+        next: pancreatic_cysts
+      - value: "prefer_not_answer"
+        text: "Prefer not to answer"
+        next: pancreatic_cysts
+
+  diabetes_type:
+    type: question
+    question: "What type of diabetes?"
+    question_id: "diabetes_type"
+    options:
+      - value: "type1"
+        text: "Type 1"
+        next: diabetes_onset
+      - value: "type2"
+        text: "Type 2"
+        next: diabetes_onset
+      - value: "other"
+        text: "Other"
+        next: diabetes_type_specify
+      - value: "unknown"
+        text: "Unknown / Not sure"
+        next: diabetes_onset
+
+  diabetes_type_specify:
+    type: question
+    question: "Please specify the type of diabetes:"
+    question_id: "diabetes_type_specify"
+    help: "Enter the specific type (e.g., gestational diabetes, MODY, etc.)"
+    next: diabetes_onset
+
+  diabetes_onset:
+    type: question
+    question: "How long ago was your diabetes diagnosed?"
+    question_id: "diabetes_onset"
+    options:
+      - value: "6months"
+        text: "Within the last 6 months"
+        next: weight_change
+      - value: "1year"
+        text: "Within the last 1 year"
+        next: weight_change
+      - value: "1to3years"
+        text: "1-3 years ago"
+        next: weight_change
+      - value: "over3years"
+        text: "More than 3 years ago"
+        next: weight_change
+      - value: "unknown"
+        text: "Unknown / Not sure"
+        next: weight_change
+
+  weight_change:
+    type: question
+    question: "Over the last 2 years, has your weight changed?"
+    question_id: "weight_change"
+    options:
+      - value: "gained"
+        text: "Gained weight"
+        next: weight_change_amount
+      - value: "stable"
+        text: "Stable / no major change"
+        next: pancreatic_cysts
+      - value: "lost"
+        text: "Lost weight"
+        next: weight_change_amount
+      - value: "unknown"
+        text: "Unknown / Not sure"
+        next: pancreatic_cysts
+
+  weight_change_amount:
+    type: number
+    question: "Approximately how much weight (in kg)?"
+    question_id: "weight_change_amount"
+    help: "Enter the approximate amount of weight in kilograms."
+    min: 0
+    max: 100
+    next: pancreatic_cysts
+
+  pancreatic_cysts:
+    type: question
+    question: "Have you ever been diagnosed with pancreatic cysts?"
+    question_id: "pancreatic_cysts"
+    help: "Pancreatic cysts are fluid-filled sacs in the pancreas."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: pancreatic_cysts_ipmn
+      - value: "no"
+        text: "No"
+        next: ibd
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: ibd
+
+  pancreatic_cysts_ipmn:
+    type: question
+    question: "Were you told the cysts were an IPMN (Intraductal Papillary Mucinous Neoplasm)?"
+    question_id: "pancreatic_cysts_ipmn"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: pancreatic_cysts_followup
+      - value: "no"
+        text: "No"
+        next: pancreatic_cysts_followup
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: pancreatic_cysts_followup
+
+  pancreatic_cysts_followup:
+    type: question
+    question: "Are you currently being followed for these cysts (e.g., periodic MRI/other imaging)?"
+    question_id: "pancreatic_cysts_followup"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: ibd
+      - value: "no"
+        text: "No"
+        next: ibd
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: ibd
+
+  ibd:
+    type: question
+    question: "Have you ever been diagnosed with a long-term inflammatory disease, such as inflammatory bowel disease (Crohn's disease or ulcerative colitis)?"
+    question_id: "ibd"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: ibd_type
+      - value: "no"
+        text: "No"
+        next: personal_cancer
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: personal_cancer
+
+  ibd_type:
+    type: multiselect
+    question: "Which condition(s)? Tick all that apply."
+    question_id: "ibd_type"
+    options:
+      - value: "crohns"
+        text: "Crohn's disease"
+      - value: "ulcerative_colitis"
+        text: "Ulcerative colitis"
+      - value: "unclassified"
+        text: "Unclassified IBD"
+    next: ibd_followup
+
+  ibd_followup:
+    type: question
+    question: "Are you currently being followed/seen regularly for your IBD by a specialist, such as a gastroenterologist or an IBD clinic/team?"
+    question_id: "ibd_followup"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: personal_cancer
+      - value: "no"
+        text: "No"
+        next: personal_cancer
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: personal_cancer
+
+  personal_cancer:
+    type: question
+    question: "Have you ever been diagnosed with cancer (any type)?"
+    question_id: "personal_cancer"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: personal_cancer_type
+      - value: "no"
+        text: "No"
+        next: smoking
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: smoking
+
+  personal_cancer_type:
+    type: question
+    question: "What type of cancer was it? (If you've had more than one, please list them.)"
+    question_id: "personal_cancer_type"
+    help: "Enter the type(s) of cancer (e.g., breast cancer, lung cancer, etc.)"
+    next: personal_cancer_age
+
+  personal_cancer_age:
+    type: number
+    question: "How old were you when it was diagnosed?"
+    question_id: "personal_cancer_age"
+    help: "Enter your age in years at the time of diagnosis."
+    min: 0
+    max: 120
+    next: smoking
+
+  smoking:
+    type: question
+    question: "Do you smoke?"
+    question_id: "smoking"
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: smoking_type
+      - value: "no"
+        text: "No"
+        next: alcohol
+      - value: "former"
+        text: "Former smoker"
+        next: smoking_type_former
+
+  smoking_type:
+    type: question
+    question: "What do you smoke?"
+    question_id: "smoking_type"
+    options:
+      - value: "tobacco"
+        text: "Tobacco"
+        next: smoking_years
+      - value: "ecigarette"
+        text: "E-cigarette (vaping)"
+        next: smoking_years
+      - value: "both"
+        text: "Both"
+        next: smoking_years
+
+  smoking_years:
+    type: number
+    question: "For how many years have you been smoking?"
+    question_id: "smoking_years"
+    min: 0
+    max: 100
+    next: smoking_daily_amount
+
+  smoking_daily_amount:
+    type: number
+    question: "About how many cigarettes per day (or vaping sessions per day)?"
+    question_id: "smoking_daily_amount"
+    min: 0
+    max: 200
+    next: alcohol
+
+  smoking_type_former:
+    type: question
+    question: "What did you smoke?"
+    question_id: "smoking_type_former"
+    options:
+      - value: "tobacco"
+        text: "Tobacco"
+        next: smoking_years_former
+      - value: "ecigarette"
+        text: "E-cigarette (vaping)"
+        next: smoking_years_former
+      - value: "both"
+        text: "Both"
+        next: smoking_years_former
+
+  smoking_years_former:
+    type: number
+    question: "For how many years did you smoke?"
+    question_id: "smoking_years_former"
+    min: 0
+    max: 100
+    next: smoking_daily_amount_former
+
+  smoking_daily_amount_former:
+    type: number
+    question: "About how many cigarettes per day (or vaping sessions per day) did you smoke?"
+    question_id: "smoking_daily_amount_former"
+    min: 0
+    max: 200
+    next: smoking_quit_years
+
+  smoking_quit_years:
+    type: number
+    question: "How many years ago did you quit?"
+    question_id: "smoking_quit_years"
+    min: 0
+    max: 100
+    next: alcohol
+
+  alcohol:
+    type: question
+    question: "Which best describes your alcohol consumption?"
+    question_id: "alcohol"
+    help: "Moderate: up to 1 drink/day for women or 2 drinks/day for men. Heavy: 8+ drinks/week for women or 15+ drinks/week for men."
+    options:
+      - value: "none"
+        text: "None (I don't drink alcohol)"
+        next: bmi
+      - value: "moderate"
+        text: "Moderate"
+        next: bmi
+      - value: "heavy"
+        text: "Heavy"
+        next: bmi
+      - value: "prefer_not_answer"
+        text: "Prefer not to answer"
+        next: bmi
+
+  bmi:
+    type: question
+    question: "Which category best describes your BMI (body mass index)?"
+    question_id: "bmi"
+    help: "BMI is calculated from your height and weight. If you don't know, you can estimate based on your weight relative to your height."
+    options:
+      - value: "underweight"
+        text: "Underweight (BMI under 18.5)"
+        next: genetic_testing
+      - value: "normal"
+        text: "Normal weight (BMI 18.5-24.9)"
+        next: genetic_testing
+      - value: "overweight"
+        text: "Overweight (BMI 25.0-29.9)"
+        next: genetic_testing
+      - value: "obese"
+        text: "Obese (BMI 30.0 or higher)"
+        next: genetic_testing
+
+  genetic_testing:
+    type: question
+    question: "Have you ever had genetic testing that found an inherited gene change (a 'pathogenic' or 'likely pathogenic' variant) that increases cancer risk?"
+    question_id: "genetic_testing"
+    options:
+      - value: "yes_documented"
+        text: "Yes (documented / I have a report or my doctor has it)"
+        next: genetic_testing_gene
+      - value: "no_documented"
+        text: "No (I've had genetic testing and no such variant was found)"
+        next: genetic_testing_vus
+      - value: "not_sure"
+        text: "Not sure / unknown (I don't know, or I've never had genetic testing)"
+        next: genetic_testing_vus
+
+  genetic_testing_gene:
+    type: question
+    question: "Which gene was it in (if you know)?"
+    question_id: "genetic_testing_gene"
+    help: "Examples: BRCA1/BRCA2, CDKN2A, STK11, etc."
+    options:
+      - value: "brca1"
+        text: "BRCA1"
+        next: genetic_testing_vus
+      - value: "brca2"
+        text: "BRCA2"
+        next: genetic_testing_vus
+      - value: "cdkn2a"
+        text: "CDKN2A"
+        next: genetic_testing_vus
+      - value: "stk11"
+        text: "STK11"
+        next: genetic_testing_vus
+      - value: "other"
+        text: "Other"
+        next: genetic_testing_vus
+      - value: "unknown"
+        text: "Unknown"
+        next: genetic_testing_vus
+
+  genetic_testing_vus:
+    type: question
+    question: "Have you ever had genetic testing where the result included a 'VUS' (a variant of uncertain significance)?"
+    question_id: "genetic_testing_vus"
+    help: "A VUS means a genetic change was found, but right now we don't know if it is related to disease or not."
+    options:
+      - value: "yes"
+        text: "Yes"
+        next: complete
+      - value: "no"
+        text: "No"
+        next: complete
+      - value: "not_sure"
+        text: "Unknown / Not sure"
+        next: complete
+
+  complete:
+    type: end
+    message: "Thank you for completing the SHIELD Pancreatic Cancer Risk Assessment! Your responses have been recorded. A healthcare professional will review your information and contact you regarding next steps."

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}{{ flow_info.name }}{% endblock %}
+
+{% block header_title %}{{ flow_info.name }}{% endblock %}
+{% block header_subtitle %}{{ flow_info.description }}{% endblock %}
+
+{% block extra_styles %}
+<link rel="stylesheet" href="/cancer-risk-assessment/static/css/questionnaire.css">
+{% endblock %}
+
+{% block content %}
+<div class="progress-info">
+    <span>Progress: <strong id="progress-text">0%</strong></span>
+    <span>Question <span id="question-number">0</span></span>
+</div>
+
+<div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+</div>
+
+<div id="message"></div>
+
+<div class="question-container" id="question-container">
+    <div class="loading active">
+        <div class="spinner"></div>
+        <p style="margin-top: 15px;">Loading question...</p>
+    </div>
+</div>
+
+<div class="controls">
+    <button class="btn btn-secondary" id="back-btn" onclick="goBack()" disabled>← Back</button>
+    <a href="/cancer-risk-assessment/" class="btn btn-secondary">Exit</a>
+</div>
+
+<!-- Help Chat Widget -->
+<div class="help-chat-widget">
+    <button class="help-toggle-btn" id="help-toggle-btn" onclick="toggleHelpChat()">
+        <span id="help-icon">💬</span>
+        <span id="help-text">Need Help?</span>
+    </button>
+    
+    <div class="help-chat-panel" id="help-chat-panel" style="display: none;">
+        <div class="help-chat-header">
+            <h4>❓ Ask for Help</h4>
+            <button class="help-close-btn" onclick="toggleHelpChat()">✕</button>
+        </div>
+        
+        <div class="help-chat-body">
+            <div id="help-chat-messages" class="help-chat-messages">
+                <div class="help-message help-system">
+                    <p>👋 Hi! I'm here to help you understand any question in this assessment.</p>
+                    <p style="margin-top: 10px;">You can ask me:</p>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>What does a medical term mean?</li>
+                        <li>Why is this question being asked?</li>
+                <li>How to answer if you're unsure?</li>
+                    </ul>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">Just type your question below!</p>
+                </div>
+            </div>
+            
+            <div class="help-chat-input-area">
+                <input type="text" id="help-chat-input" placeholder="Ask about this question..." />
+                <button class="btn btn-primary" onclick="sendHelpMessage()">Send</button>
+            </div>
+            
+            <div class="help-quick-actions">
+                <button class="btn-quick" onclick="askQuickHelp('What does this mean?')">What does this mean?</button>
+                <button class="btn-quick" onclick="askQuickHelp('Why is this asked?')">Why is this asked?</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/cancer-risk-assessment/static/js/questionnaire.js"></script>
+{% endblock %}
